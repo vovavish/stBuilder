@@ -1,4 +1,4 @@
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
 export default function SlugLayout({
   children,
@@ -7,7 +7,7 @@ export default function SlugLayout({
 }) {
   return (
     
-    <html lang="en">
+    <html lang="ru">
       <body>
         {children}
       </body>

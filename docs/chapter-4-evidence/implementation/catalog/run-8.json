@@ -1,0 +1,85 @@
+{
+  "id": 8,
+  "sourceId": 1,
+  "eventId": null,
+  "mode": "A1",
+  "request": {
+    "key": "d36ad6834da2bafb8d9c2a3f6230c577c5ba9629565710ac1faaf3ba23307821",
+    "size": 154633,
+    "profile": 1,
+    "trigger": "upload",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "CONVERT",
+  "createdAt": "2026-12-16T22:45:29.369Z",
+  "startedAt": "2026-12-16T22:45:29.503Z",
+  "finishedAt": "2026-12-16T22:45:30.189Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 154633,
+  "requests": 0,
+  "trace": [
+    {
+      "at": "2026-12-16T22:45:29.677Z",
+      "code": "",
+      "bytes": 154633,
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T22:45:29.876Z",
+      "code": "NA-100",
+      "bytes": 154633,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "ERR",
+      "requests": 0,
+      "elapsedMs": 200,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T22:45:29.889Z",
+      "code": "NA-100",
+      "bytes": 154633,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "ERR",
+      "requests": 0,
+      "elapsedMs": 214
+    },
+    {
+      "at": "2026-12-16T22:45:29.908Z",
+      "code": "NA-100",
+      "bytes": 154633,
+      "input": "7547fa61c55768cf5d3bd36515c6e4bff392c62a277ff3b99b4bfd4a5b89a8bc",
+      "stage": "CONVERT",
+      "attempt": 1,
+      "release": "ERR",
+      "requests": 0,
+      "elapsedMs": 233
+    },
+    {
+      "at": "2026-12-16T22:45:30.189Z",
+      "code": "NA-100",
+      "bytes": 154633,
+      "error": "STEP",
+      "stage": "CONVERT",
+      "attempt": 1,
+      "release": "ERR",
+      "requests": 0
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Проверьте целостность STEP и повторите подготовку.",
+    "code": "STEP",
+    "stage": "CONVERT",
+    "reason": "Не удалось построить GLB.",
+    "product": "NA-100",
+    "release": "ERR"
+  }
+}

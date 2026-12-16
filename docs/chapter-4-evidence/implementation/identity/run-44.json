@@ -1,0 +1,274 @@
+{
+  "id": 44,
+  "sourceId": 9,
+  "eventId": null,
+  "mode": "A2",
+  "request": {
+    "profile": 10,
+    "trigger": "poll",
+    "selection": []
+  },
+  "state": "DONE",
+  "stage": "READY",
+  "createdAt": "2026-12-16T23:09:01.102Z",
+  "startedAt": "2026-12-16T23:09:01.104Z",
+  "finishedAt": "2026-12-16T23:09:01.399Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 1523897,
+  "requests": 21,
+  "trace": [
+    {
+      "at": "2026-12-16T23:09:01.107Z",
+      "code": "",
+      "bytes": 0,
+      "stage": "AUTH",
+      "attempt": 1,
+      "release": "",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.126Z",
+      "code": "",
+      "bytes": 327,
+      "stage": "DISCOVER",
+      "attempt": 1,
+      "release": "",
+      "requests": 2,
+      "elapsedMs": 20
+    },
+    {
+      "at": "2026-12-16T23:09:01.148Z",
+      "code": "NA-100",
+      "bytes": 8334,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "A",
+      "requests": 3,
+      "elapsedMs": 42
+    },
+    {
+      "at": "2026-12-16T23:09:01.201Z",
+      "code": "NA-100",
+      "bytes": 491123,
+      "stage": "FILES_COMPLETE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 95,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.203Z",
+      "code": "NA-100",
+      "bytes": 491123,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 97,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.208Z",
+      "code": "NA-100",
+      "bytes": 491123,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 102
+    },
+    {
+      "at": "2026-12-16T23:09:01.220Z",
+      "code": "NA-100",
+      "bytes": 491123,
+      "input": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+      "stage": "CACHE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 114
+    },
+    {
+      "at": "2026-12-16T23:09:01.225Z",
+      "code": "NA-100",
+      "bytes": 491123,
+      "stage": "VALIDATE_GLB",
+      "reused": true,
+      "sha256": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 119
+    },
+    {
+      "at": "2026-12-16T23:09:01.227Z",
+      "code": "NA-160",
+      "bytes": 491123,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "A",
+      "requests": 9,
+      "elapsedMs": 121
+    },
+    {
+      "at": "2026-12-16T23:09:01.284Z",
+      "code": "NA-160",
+      "bytes": 1008178,
+      "stage": "FILES_COMPLETE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 178,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.287Z",
+      "code": "NA-160",
+      "bytes": 1008178,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 180,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.292Z",
+      "code": "NA-160",
+      "bytes": 1008178,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 186
+    },
+    {
+      "at": "2026-12-16T23:09:01.306Z",
+      "code": "NA-160",
+      "bytes": 1008178,
+      "input": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+      "stage": "CACHE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 200
+    },
+    {
+      "at": "2026-12-16T23:09:01.309Z",
+      "code": "NA-160",
+      "bytes": 1008178,
+      "stage": "VALIDATE_GLB",
+      "reused": true,
+      "sha256": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 203
+    },
+    {
+      "at": "2026-12-16T23:09:01.311Z",
+      "code": "NA-250",
+      "bytes": 1008178,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "A",
+      "requests": 15,
+      "elapsedMs": 205
+    },
+    {
+      "at": "2026-12-16T23:09:01.370Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "stage": "FILES_COMPLETE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 264,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.372Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 266,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:09:01.378Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 272
+    },
+    {
+      "at": "2026-12-16T23:09:01.389Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "input": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+      "stage": "CACHE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 283
+    },
+    {
+      "at": "2026-12-16T23:09:01.392Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "stage": "VALIDATE_GLB",
+      "reused": true,
+      "sha256": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 286
+    },
+    {
+      "at": "2026-12-16T23:09:01.396Z",
+      "code": "NA-250",
+      "bytes": 1523897,
+      "stage": "READY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 21,
+      "elapsedMs": 290
+    }
+  ],
+  "result": [
+    {
+      "id": 26,
+      "code": "NA-100",
+      "reused": true,
+      "version": "A.1",
+      "duplicate": true,
+      "composition": "b20a10308a1549e29f0c21b8fc7a9c140ab58f9e8bff62613d943b82942eaf63"
+    },
+    {
+      "id": 27,
+      "code": "NA-160",
+      "reused": true,
+      "version": "A.1",
+      "duplicate": true,
+      "composition": "3170761f98ab6095eb8329bfe0bc6e932d88abae7c2fee7207152b22fcea789f"
+    },
+    {
+      "id": 28,
+      "code": "NA-250",
+      "reused": true,
+      "version": "A.1",
+      "duplicate": true,
+      "composition": "e450f3c69a4a25945a3dc3008ee61f5328ba72d54742392638a6e474d2c51f0f"
+    }
+  ],
+  "problem": null
+}

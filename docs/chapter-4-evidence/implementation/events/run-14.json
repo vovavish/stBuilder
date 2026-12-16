@@ -1,0 +1,99 @@
+{
+  "id": 14,
+  "sourceId": 2,
+  "eventId": null,
+  "mode": "A1",
+  "request": {
+    "key": "00e713b3239460839660f83239cdf70e2086483a9460db6793d58d9583d58bb4",
+    "size": 208088,
+    "profile": 2,
+    "trigger": "upload",
+    "selection": []
+  },
+  "state": "DONE",
+  "stage": "READY",
+  "createdAt": "2026-12-16T22:48:22.294Z",
+  "startedAt": "2026-12-16T22:48:22.521Z",
+  "finishedAt": "2026-12-16T22:48:23.125Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 208088,
+  "requests": 0,
+  "trace": [
+    {
+      "at": "2026-12-16T22:48:22.534Z",
+      "code": "",
+      "bytes": 208088,
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T22:48:22.721Z",
+      "code": "NA-100",
+      "bytes": 208088,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 188,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T22:48:22.963Z",
+      "code": "NA-100",
+      "bytes": 208088,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 430
+    },
+    {
+      "at": "2026-12-16T22:48:23.038Z",
+      "code": "NA-100",
+      "bytes": 208088,
+      "input": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+      "stage": "CACHE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 505
+    },
+    {
+      "at": "2026-12-16T22:48:23.075Z",
+      "code": "NA-100",
+      "bytes": 208088,
+      "stage": "VALIDATE_GLB",
+      "reused": true,
+      "sha256": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 542
+    },
+    {
+      "at": "2026-12-16T22:48:23.080Z",
+      "code": "NA-100",
+      "bytes": 208088,
+      "stage": "READY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 548
+    }
+  ],
+  "result": [
+    {
+      "id": 4,
+      "code": "NA-100",
+      "reused": true,
+      "version": "A.1",
+      "duplicate": true,
+      "composition": "5bfa001911da72fbbbfbd83ddf953665b614333ca2158c48fd3269e7c2059168"
+    }
+  ],
+  "problem": null
+}

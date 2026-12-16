@@ -1,0 +1,73 @@
+{
+  "id": 10,
+  "sourceId": 2,
+  "eventId": null,
+  "mode": "A2",
+  "request": {
+    "code": "NA-100",
+    "profile": 2,
+    "release": "B",
+    "trigger": "manual",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "FETCH",
+  "createdAt": "2026-12-16T22:48:10.782Z",
+  "startedAt": "2026-12-16T22:48:10.958Z",
+  "finishedAt": "2026-12-16T22:48:11.079Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 2944,
+  "requests": 3,
+  "trace": [
+    {
+      "at": "2026-12-16T22:48:10.967Z",
+      "code": "NA-100",
+      "bytes": 0,
+      "stage": "AUTH",
+      "attempt": 1,
+      "release": "B",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T22:48:11.031Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "DISCOVER",
+      "attempt": 1,
+      "release": "B",
+      "requests": 2,
+      "elapsedMs": 65
+    },
+    {
+      "at": "2026-12-16T22:48:11.055Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "B",
+      "requests": 2,
+      "elapsedMs": 89
+    },
+    {
+      "at": "2026-12-16T22:48:11.079Z",
+      "code": "NA-100",
+      "bytes": 2944,
+      "error": "STATUS",
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "B",
+      "requests": 3
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Выберите разрешённый выпуск RELEASED.",
+    "code": "STATUS",
+    "stage": "FETCH",
+    "reason": "Редакция NA-100 B не выпущена.",
+    "product": "NA-100",
+    "release": "B"
+  }
+}

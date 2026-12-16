@@ -1,0 +1,53 @@
+{
+  "id": 6,
+  "sourceId": 1,
+  "eventId": null,
+  "mode": "A1",
+  "request": {
+    "key": "fffd253039c5689daf9bb8b3878b8508db1635fc151ce82aad8f0d57af573c83",
+    "size": 154668,
+    "profile": 1,
+    "trigger": "upload",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "PACKAGE",
+  "createdAt": "2026-12-16T22:45:28.217Z",
+  "startedAt": "2026-12-16T22:45:28.279Z",
+  "finishedAt": "2026-12-16T22:45:28.413Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 154668,
+  "requests": 0,
+  "trace": [
+    {
+      "at": "2026-12-16T22:45:28.281Z",
+      "code": "",
+      "bytes": 154668,
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T22:45:28.413Z",
+      "code": "",
+      "bytes": 154668,
+      "error": "CHECKSUM",
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Выгрузите комплект заново и проверьте источник.",
+    "code": "CHECKSUM",
+    "stage": "PACKAGE",
+    "reason": "Контрольная сумма из описи не совпала.",
+    "product": "",
+    "release": ""
+  }
+}

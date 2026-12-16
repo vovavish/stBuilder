@@ -1,0 +1,317 @@
+[
+  {
+    "at": "2026-12-16T22:57:58.698Z",
+    "code": "NA-100",
+    "run": 1,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+    "glb": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+    "triangles": 9508,
+    "bytes": 366356,
+    "totalMs": 2446.207,
+    "conversionMs": 1120.57,
+    "readAndHashMs": 1.378,
+    "maxRSSKiB": 270304,
+    "dimensions": [
+      769.9999902397394,
+      319.9999928474426,
+      389.99998569488525
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:01.042Z",
+    "code": "NA-160",
+    "run": 1,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+    "glb": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+    "triangles": 9860,
+    "bytes": 379020,
+    "totalMs": 2286.456,
+    "conversionMs": 973.63,
+    "readAndHashMs": 1.352,
+    "maxRSSKiB": 269552,
+    "dimensions": [
+      967.5999972969294,
+      377.6000142097473,
+      460.2000117301941
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:03.375Z",
+    "code": "NA-250",
+    "run": 1,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+    "glb": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+    "triangles": 10224,
+    "bytes": 392096,
+    "totalMs": 2292.72,
+    "conversionMs": 1016.62,
+    "readAndHashMs": 1.552,
+    "maxRSSKiB": 270308,
+    "dimensions": [
+      1200.6000028923154,
+      441.5999948978424,
+      538.2000207901001
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:05.393Z",
+    "code": "NA-160",
+    "run": 2,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+    "glb": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+    "triangles": 9860,
+    "bytes": 379020,
+    "totalMs": 2011.288,
+    "conversionMs": 815.31,
+    "readAndHashMs": 1.436,
+    "maxRSSKiB": 270432,
+    "dimensions": [
+      967.5999972969294,
+      377.6000142097473,
+      460.2000117301941
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:07.462Z",
+    "code": "NA-250",
+    "run": 2,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+    "glb": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+    "triangles": 10224,
+    "bytes": 392096,
+    "totalMs": 2062.814,
+    "conversionMs": 851.11,
+    "readAndHashMs": 1.387,
+    "maxRSSKiB": 270960,
+    "dimensions": [
+      1200.6000028923154,
+      441.5999948978424,
+      538.2000207901001
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:09.460Z",
+    "code": "NA-100",
+    "run": 2,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+    "glb": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+    "triangles": 9508,
+    "bytes": 366356,
+    "totalMs": 1991.56,
+    "conversionMs": 803.4,
+    "readAndHashMs": 1.477,
+    "maxRSSKiB": 269596,
+    "dimensions": [
+      769.9999902397394,
+      319.9999928474426,
+      389.99998569488525
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:11.484Z",
+    "code": "NA-250",
+    "run": 3,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+    "glb": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+    "triangles": 10224,
+    "bytes": 392096,
+    "totalMs": 2017.326,
+    "conversionMs": 807.39,
+    "readAndHashMs": 1.506,
+    "maxRSSKiB": 270752,
+    "dimensions": [
+      1200.6000028923154,
+      441.5999948978424,
+      538.2000207901001
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:13.577Z",
+    "code": "NA-100",
+    "run": 3,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+    "glb": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+    "triangles": 9508,
+    "bytes": 366356,
+    "totalMs": 2086.772,
+    "conversionMs": 871.62,
+    "readAndHashMs": 1.297,
+    "maxRSSKiB": 270344,
+    "dimensions": [
+      769.9999902397394,
+      319.9999928474426,
+      389.99998569488525
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:15.851Z",
+    "code": "NA-160",
+    "run": 3,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+    "glb": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+    "triangles": 9860,
+    "bytes": 379020,
+    "totalMs": 2267.684,
+    "conversionMs": 987.39,
+    "readAndHashMs": 1.307,
+    "maxRSSKiB": 269356,
+    "dimensions": [
+      967.5999972969294,
+      377.6000142097473,
+      460.2000117301941
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:17.927Z",
+    "code": "NA-100",
+    "run": 4,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+    "glb": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+    "triangles": 9508,
+    "bytes": 366356,
+    "totalMs": 2069.653,
+    "conversionMs": 822.6,
+    "readAndHashMs": 1.468,
+    "maxRSSKiB": 269820,
+    "dimensions": [
+      769.9999902397394,
+      319.9999928474426,
+      389.99998569488525
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:19.969Z",
+    "code": "NA-160",
+    "run": 4,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+    "glb": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+    "triangles": 9860,
+    "bytes": 379020,
+    "totalMs": 2036.017,
+    "conversionMs": 815.71,
+    "readAndHashMs": 1.326,
+    "maxRSSKiB": 269780,
+    "dimensions": [
+      967.5999972969294,
+      377.6000142097473,
+      460.2000117301941
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:21.996Z",
+    "code": "NA-250",
+    "run": 4,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+    "glb": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+    "triangles": 10224,
+    "bytes": 392096,
+    "totalMs": 2019.592,
+    "conversionMs": 830.76,
+    "readAndHashMs": 2.545,
+    "maxRSSKiB": 270564,
+    "dimensions": [
+      1200.6000028923154,
+      441.5999948978424,
+      538.2000207901001
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:24.038Z",
+    "code": "NA-160",
+    "run": 5,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+    "glb": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+    "triangles": 9860,
+    "bytes": 379020,
+    "totalMs": 2035.945,
+    "conversionMs": 833.14,
+    "readAndHashMs": 1.341,
+    "maxRSSKiB": 270472,
+    "dimensions": [
+      967.5999972969294,
+      377.6000142097473,
+      460.2000117301941
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:26.115Z",
+    "code": "NA-250",
+    "run": 5,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+    "glb": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+    "triangles": 10224,
+    "bytes": 392096,
+    "totalMs": 2069.162,
+    "conversionMs": 849.28,
+    "readAndHashMs": 1.553,
+    "maxRSSKiB": 270664,
+    "dimensions": [
+      1200.6000028923154,
+      441.5999948978424,
+      538.2000207901001
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "at": "2026-12-16T22:58:28.134Z",
+    "code": "NA-100",
+    "run": 5,
+    "profile": "3a0ae93dd3b215d6101ccd91910fa9bc435e4ae3ea717f5ecad33f422df033d0",
+    "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+    "glb": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+    "triangles": 9508,
+    "bytes": 366356,
+    "totalMs": 2012.443,
+    "conversionMs": 807.07,
+    "readAndHashMs": 1.285,
+    "maxRSSKiB": 269408,
+    "dimensions": [
+      769.9999902397394,
+      319.9999928474426,
+      389.99998569488525
+    ],
+    "errors": 0,
+    "warnings": 0
+  }
+]

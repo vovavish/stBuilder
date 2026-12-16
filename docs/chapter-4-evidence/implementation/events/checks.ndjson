@@ -1,0 +1,19 @@
+{"at": "2026-12-16T22:48:10.708570+00:00", "check": "K1", "site": 3, "source": 2, "objects": 6}
+{"at": "2026-12-16T22:48:11.182307+00:00", "check": "job", "id": 10, "mode": "A2", "state": "FAILED", "error": "STATUS", "requests": 3, "bytes": 2944, "rows": 0}
+{"at": "2026-12-16T22:48:14.824392+00:00", "check": "job", "id": 11, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 483144, "rows": 1}
+{"at": "2026-12-16T22:48:18.119981+00:00", "check": "job", "id": 12, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 517410, "rows": 1}
+{"at": "2026-12-16T22:48:21.415477+00:00", "check": "job", "id": 13, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 516074, "rows": 1}
+{"at": "2026-12-16T22:48:21.703078+00:00", "check": "K12", "available": 12, "protected": ["step", "tmp", "original", "dashboard"]}
+{"at": "2026-12-16T22:48:22.275312+00:00", "check": "export", "bytes": 208088, "sourceBytes": 483144, "requests": 8}
+{"at": "2026-12-16T22:48:23.413094+00:00", "check": "job", "id": 14, "mode": "A1", "state": "DONE", "error": null, "requests": 0, "bytes": 208088, "rows": 1}
+{"at": "2026-12-16T22:48:23.413094+00:00", "check": "K2", "reimportId": 4}
+{"at": "2026-12-16T22:48:24.194619+00:00", "check": "job", "id": 15, "mode": "A1", "state": "FAILED", "error": "CHECKSUM", "requests": 0, "bytes": 154668, "rows": 0}
+{"at": "2026-12-16T22:48:24.599278+00:00", "check": "job", "id": 16, "mode": "A1", "state": "FAILED", "error": "PACKAGE", "requests": 0, "bytes": 154772, "rows": 0}
+{"at": "2026-12-16T22:48:26.103236+00:00", "check": "job", "id": 17, "mode": "A1", "state": "FAILED", "error": "STEP", "requests": 0, "bytes": 154633, "rows": 0}
+{"at": "2026-12-16T22:48:26.165219+00:00", "check": "K5/K11", "retained": 12}
+{"at": "2026-12-16T22:49:44.728033+00:00", "check": "job", "id": 20, "mode": "A3", "state": "DONE", "error": null, "requests": 9, "bytes": 533853, "rows": 1}
+{"at": "2026-12-16T22:49:44.735034+00:00", "check": "job", "id": 19, "mode": "A3", "state": "DONE", "error": null, "requests": 9, "bytes": 499420, "rows": 1}
+{"at": "2026-12-16T22:49:44.743033+00:00", "check": "job", "id": 18, "mode": "A3", "state": "DONE", "error": null, "requests": 21, "bytes": 1531884, "rows": 3}
+{"at": "2026-12-16T22:49:44.806847+00:00", "check": "Before scheduled check", "products": {"NA-100": {"B.1": "READY", "A.1": "PUBLISHED"}, "NA-160": {"B.1": "READY", "A.1": "PUBLISHED"}, "NA-250": {"A.1": "PUBLISHED"}}}
+{"at": "2026-12-16T22:53:31.257235+00:00", "check": "job", "id": 25, "mode": "A3", "state": "DONE", "error": null, "requests": 21, "bytes": 1532987, "rows": 3}
+{"at": "2026-12-16T22:53:31.257235+00:00", "check": "K7", "products": {"NA-100": {"B.1": "READY", "A.1": "PUBLISHED"}, "NA-160": {"B.1": "READY", "A.1": "PUBLISHED"}, "NA-250": {"B.1": "READY", "A.1": "PUBLISHED"}}, "recovered": "NA-250", "job": 25}

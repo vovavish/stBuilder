@@ -1,0 +1,32 @@
+name: stbuilder-vkr-erp
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_SECRET:?run init.sh}
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake, --innodb-snapshot-isolation=OFF]
+    volumes:
+      - mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
+      interval: 4s
+      retries: 40
+  redis:
+    image: redis:7-alpine
+  backend:
+    image: frappe/erpnext:v16.63.0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    ports:
+      - "127.0.0.1:18002:8000"
+    command: ["env/bin/gunicorn","--chdir=/home/frappe/frappe-bench/sites","--bind=0.0.0.0:8000","--workers=2","--timeout=120","frappe.app:application"]
+volumes:
+  mariadb:
+  sites:
+  logs:

@@ -1,0 +1,95 @@
+{
+  "id": 29,
+  "sourceId": 6,
+  "eventId": null,
+  "mode": "A2",
+  "request": {
+    "code": "NA-100",
+    "profile": 6,
+    "release": "B",
+    "trigger": "manual",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "VERIFY",
+  "createdAt": "2026-12-16T23:00:33.859Z",
+  "startedAt": "2026-12-16T23:00:34.452Z",
+  "finishedAt": "2026-12-16T23:00:34.545Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 483346,
+  "requests": 8,
+  "trace": [
+    {
+      "at": "2026-12-16T23:00:34.456Z",
+      "code": "NA-100",
+      "bytes": 0,
+      "stage": "AUTH",
+      "attempt": 1,
+      "release": "B",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T23:00:34.473Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "DISCOVER",
+      "attempt": 1,
+      "release": "B",
+      "requests": 2,
+      "elapsedMs": 18
+    },
+    {
+      "at": "2026-12-16T23:00:34.475Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "B",
+      "requests": 2,
+      "elapsedMs": 20
+    },
+    {
+      "at": "2026-12-16T23:00:34.540Z",
+      "code": "NA-100",
+      "bytes": 483346,
+      "stage": "FILES_COMPLETE",
+      "attempt": 1,
+      "release": "B",
+      "requests": 8,
+      "elapsedMs": 85,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:00:34.542Z",
+      "code": "NA-100",
+      "bytes": 483346,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "B",
+      "requests": 8,
+      "elapsedMs": 87,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:00:34.545Z",
+      "code": "NA-100",
+      "bytes": 483346,
+      "error": "UNIT",
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "B",
+      "requests": 8
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Выберите единицу измерения в профиле полей.",
+    "code": "UNIT",
+    "stage": "VERIFY",
+    "reason": "Неизвестная единица «unknown» для flow_m3_h",
+    "product": "NA-100",
+    "release": "B"
+  }
+}

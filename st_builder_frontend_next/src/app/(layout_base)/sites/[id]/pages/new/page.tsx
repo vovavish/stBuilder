@@ -1,5 +1,6 @@
 'use client';
 
+import { EngineeringBlock } from '@/components/engineering/Block';
 import { siteDomain } from '@/lib/siteUrl';
 import { useParams, useRouter } from 'next/navigation';
 import { observer } from 'mobx-react-lite';
@@ -159,7 +160,7 @@ const CreatePage = observer(() => {
           <h2 className={styles.sectionTitle}>Предпросмотр шаблона</h2>
           {selectedLayout ? (
             <div className={styles.editorWrapper}>
-              <Editor resolver={{
+              <Editor resolver={{ EngineeringBlock,
                 Text_001, Header_001, Header_002, Title_001, Advantages_001, 
                 Model_3D_001, Container, DXF_001, DXF_002, DXF_003, Gallery_001, Link_001, Link_002,
               }}>

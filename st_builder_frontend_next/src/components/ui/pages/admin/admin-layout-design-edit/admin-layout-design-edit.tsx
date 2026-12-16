@@ -1,3 +1,4 @@
+import { EngineeringBlock } from '@/components/engineering/Block';
 import { EditorForLoading } from '@/components/editor-with-loading/editor-with-loading';
 import { UserLayoutByIdAdminResponse } from '@/types/response/UserLayoutResponse';
 import { Editor } from '@craftjs/core';
@@ -30,7 +31,7 @@ export const AdminLayoutDesignEditUI: FC<AdminLayoutDesignEditUIProps> = ({
   return (
     <div className="craftjs-renderer">
       <Editor
-        resolver={{
+        resolver={{ EngineeringBlock,
           Text_001,
           Header_001,
           Header_002,

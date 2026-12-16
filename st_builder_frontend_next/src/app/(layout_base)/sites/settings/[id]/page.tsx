@@ -59,6 +59,9 @@ const SiteSettings = observer(() => {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Настройки сайта</h1>
+      <Link href={'/sites/'+siteId+'/engineering'} style={{display:'flex',alignItems:'center',justifyContent:'space-between',background:'#0c5156',color:'white',padding:'19px 24px',borderRadius:10,marginBottom:22,textDecoration:'none',font:'600 17px Arial'}}>
+        Инженерный каталог <span style={{fontSize:14,fontWeight:400}}>Изделия, источники и публикации →</span>
+      </Link>
       
       <div className={styles.content}>
         {/* Форма редактирования сайта */}

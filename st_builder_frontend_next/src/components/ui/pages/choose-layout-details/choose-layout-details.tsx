@@ -1,3 +1,4 @@
+import { EngineeringBlock } from '@/components/engineering/Block';
 import { UserLayoutByIdResponse } from '@/types/response/UserLayoutResponse';
 import { Editor } from '@craftjs/core';
 import { FC } from 'react';
@@ -27,7 +28,7 @@ export const ChooseLayoutDetailsUI: FC<ChooseLayoutDetailsUIProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.editorWrapper}>
-        <Editor resolver={{ Text_001, Header_001, Title_001, Advantages_001, Model_3D_001, Container, DXF_001, DXF_002, DXF_003}}>
+        <Editor resolver={{ EngineeringBlock, Text_001, Header_001, Title_001, Advantages_001, Model_3D_001, Container, DXF_001, DXF_002, DXF_003}}>
           <EditorPreviewer jsonData={layout.layout_data} />
         </Editor>
       </div>

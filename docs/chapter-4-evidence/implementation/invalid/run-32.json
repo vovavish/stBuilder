@@ -1,0 +1,116 @@
+{
+  "id": 32,
+  "sourceId": 7,
+  "eventId": null,
+  "mode": "A2",
+  "request": {
+    "code": "NA-100",
+    "profile": 8,
+    "release": "A",
+    "trigger": "manual",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "CONVERT",
+  "createdAt": "2026-12-16T23:04:29.882Z",
+  "startedAt": "2026-12-16T23:04:30.486Z",
+  "finishedAt": "2026-12-16T23:04:30.847Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 171339,
+  "requests": 8,
+  "trace": [
+    {
+      "at": "2026-12-16T23:04:30.495Z",
+      "code": "NA-100",
+      "bytes": 0,
+      "stage": "AUTH",
+      "attempt": 1,
+      "release": "A",
+      "requests": 0,
+      "elapsedMs": 7
+    },
+    {
+      "at": "2026-12-16T23:04:30.531Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "DISCOVER",
+      "attempt": 1,
+      "release": "A",
+      "requests": 2,
+      "elapsedMs": 43
+    },
+    {
+      "at": "2026-12-16T23:04:30.533Z",
+      "code": "NA-100",
+      "bytes": 327,
+      "stage": "FETCH",
+      "attempt": 1,
+      "release": "A",
+      "requests": 2,
+      "elapsedMs": 45
+    },
+    {
+      "at": "2026-12-16T23:04:30.617Z",
+      "code": "NA-100",
+      "bytes": 171339,
+      "stage": "FILES_COMPLETE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 8,
+      "elapsedMs": 129,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:04:30.618Z",
+      "code": "NA-100",
+      "bytes": 171339,
+      "stage": "VERIFY",
+      "attempt": 1,
+      "release": "A",
+      "requests": 8,
+      "elapsedMs": 131,
+      "iteration": 1
+    },
+    {
+      "at": "2026-12-16T23:04:30.625Z",
+      "code": "NA-100",
+      "bytes": 171339,
+      "stage": "STORE",
+      "attempt": 1,
+      "release": "A",
+      "requests": 8,
+      "elapsedMs": 137
+    },
+    {
+      "at": "2026-12-16T23:04:30.642Z",
+      "code": "NA-100",
+      "bytes": 171339,
+      "input": "4f4025aa1d27bef1e33881d2afc25210662233f93d2e391fc0109058238ffbd8",
+      "stage": "CONVERT",
+      "attempt": 1,
+      "release": "A",
+      "requests": 8,
+      "elapsedMs": 154
+    },
+    {
+      "at": "2026-12-16T23:04:30.847Z",
+      "code": "NA-100",
+      "bytes": 171339,
+      "error": "STEP",
+      "stage": "CONVERT",
+      "attempt": 1,
+      "release": "A",
+      "requests": 8
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Проверьте целостность STEP и повторите подготовку.",
+    "code": "STEP",
+    "stage": "CONVERT",
+    "reason": "Не удалось построить GLB.",
+    "product": "NA-100",
+    "release": "A"
+  }
+}

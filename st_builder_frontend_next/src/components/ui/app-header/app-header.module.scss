@@ -1,13 +1,14 @@
 .header {
-  background-color: #2563eb;
+  background-color: #132f3e;
   color: #ffffff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem 1.5rem;
+  font: 14px Arial,sans-serif;
   position: relative;
 }
 
 .headerContainer {
-  max-width: 1440px;
+  max-width: 1112px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -16,6 +17,12 @@
 }
 
 .logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  letter-spacing:-.8px;
+  svg {color:#6cd5c9;}
   font-size: 1.5rem;
   font-weight: bold;
 }
@@ -36,7 +43,7 @@
   position: absolute;
   top: 100%;
   right: 0;
-  background-color: #2563eb;
+  background-color: #132f3e;
   border-radius: 0 0 8px 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem;
@@ -63,12 +70,13 @@
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #132f3e;
   }
 }
 
 .button {
-  background-color: transparent;
+  background-color: #087579;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
   color: inherit;
@@ -205,7 +213,8 @@
 }
 
 .button {
-  background-color: transparent;
+  background-color: #087579;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
   color: inherit;
@@ -225,7 +234,7 @@
 .publishedUrl {
   display: block;
   margin-top: 0.5rem;
-  color: #2563eb;
+  color: #132f3e;
   word-break: break-all;
   text-decoration: none;
 
@@ -235,7 +244,7 @@
 }
 
 .closeButton {
-  background-color: #2563eb;
+  background-color: #132f3e;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -251,7 +260,7 @@
 
 /* Стили для текста в модальном окне */
 .modal h3 {
-  color: #2563eb;
+  color: #132f3e;
   margin-bottom: 1rem;
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { publishedUrlFor } from "@/lib/siteUrl";
+import { Layers3 } from "lucide-react";
 import { FC, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -64,7 +65,7 @@ export const AppHeaderUI: FC = () => {
   return (
     <header className={styles.header}>
       <div className={styles.headerContainer}>
-        <div className={styles.logo}>St Builder</div>
+        <Link href="/sites" className={styles.logo}><Layers3 size={24}/>stBuilder</Link>
         
         {/* Основное меню для десктопа */}
         <nav className={styles.desktopNav}>

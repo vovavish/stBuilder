@@ -1,5 +1,6 @@
 "use client";
 
+import { EngineeringBlock } from '@/components/engineering/Block';
 import { useEffect } from 'react';
 
 import { useParams } from 'next/navigation';
@@ -51,7 +52,7 @@ const SiteEdit = observer(() => {
   return (
     <div className='craftjs-renderer flex-1 h-full w-full transition overflow-auto'>
       <Editor
-        resolver={{ Text_001, Header_001, Header_002, Title_001, Advantages_001, Model_3D_001, Container, DXF_001, DXF_002, DXF_003, Gallery_001, Link_001, Link_002 }}
+        resolver={{ EngineeringBlock, Text_001, Header_001, Header_002, Title_001, Advantages_001, Model_3D_001, Container, DXF_001, DXF_002, DXF_003, Gallery_001, Link_001, Link_002 }}
         onNodesChange={debounce((query) => {
           const json = query.serialize();
           const compressed = lz.encodeBase64(lz.compress(json));

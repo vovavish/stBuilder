@@ -1,0 +1,40 @@
+{"at": "2026-12-16T22:45:08.744412+00:00", "check": "K1", "site": 1, "source": 1, "objects": 6}
+{"at": "2026-12-16T22:45:09.882650+00:00", "check": "job", "id": 1, "mode": "A2", "state": "FAILED", "error": "STATUS", "requests": 3, "bytes": 2944, "rows": 0}
+{"at": "2026-12-16T22:45:16.837759+00:00", "check": "job", "id": 2, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 483144, "rows": 1}
+{"at": "2026-12-16T22:45:20.594626+00:00", "check": "job", "id": 3, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 517410, "rows": 1}
+{"at": "2026-12-16T22:45:24.224914+00:00", "check": "job", "id": 4, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 516074, "rows": 1}
+{"at": "2026-12-16T22:45:25.170994+00:00", "check": "K12", "available": 12, "protected": ["step", "tmp", "original", "dashboard"]}
+{"at": "2026-12-16T22:45:27.068690+00:00", "check": "export", "bytes": 208088, "sourceBytes": 483144, "requests": 8}
+{"at": "2026-12-16T22:45:28.188561+00:00", "check": "job", "id": 5, "mode": "A1", "state": "DONE", "error": null, "requests": 0, "bytes": 208088, "rows": 1}
+{"at": "2026-12-16T22:45:28.188561+00:00", "check": "K2", "reimportId": 1}
+{"at": "2026-12-16T22:45:28.580371+00:00", "check": "job", "id": 6, "mode": "A1", "state": "FAILED", "error": "CHECKSUM", "requests": 0, "bytes": 154668, "rows": 0}
+{"at": "2026-12-16T22:45:29.336263+00:00", "check": "job", "id": 7, "mode": "A1", "state": "FAILED", "error": "PACKAGE", "requests": 0, "bytes": 154772, "rows": 0}
+{"at": "2026-12-16T22:45:30.531040+00:00", "check": "job", "id": 8, "mode": "A1", "state": "FAILED", "error": "STEP", "requests": 0, "bytes": 154633, "rows": 0}
+{"at": "2026-12-16T22:45:30.597002+00:00", "check": "K5/K11", "retained": 12}
+{"at": "2026-12-16T22:52:06.149642+00:00", "check": "job", "id": 22, "mode": "A2", "state": "DONE", "error": null, "requests": 21, "bytes": 1532987, "rows": 3}
+{"at": "2026-12-16T22:52:06.220935+00:00", "check": "K4/K9", "fromFlow": 100, "toFlow": 105, "passport": "NA-100-B.pdf", "unchangedModel": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916"}
+{"at": "2026-12-16T22:52:06.710764+00:00", "check": "export", "bytes": 669893, "sourceBytes": 1532987, "requests": 21}
+{"at": "2026-12-16T22:52:07.840794+00:00", "check": "job", "id": 23, "mode": "A1", "state": "DONE", "error": null, "requests": 0, "bytes": 669893, "rows": 3}
+{"at": "2026-12-16T22:52:08.215161+00:00", "check": "job", "id": 24, "mode": "A3", "state": "DONE", "error": null, "requests": 21, "bytes": 1532987, "rows": 3}
+{"at": "2026-12-16T22:52:08.215161+00:00", "check": "E0-repeat", "hashes": {"NA-100": "79017d3668049425a00b4d54eca0934562815cd36be706e1cc491f2b862e977b", "NA-160": "a441a8f7705db9661bec7a499d0ccfb77fdd9150908060340047ea5ecae95279", "NA-250": "cc0636ab3a5a97315fb6a0fb6fe7c2c3fedd853220dc0b0dadde84d960d84472"}}
+{"at": "2026-12-16T22:57:28.893375+00:00", "check": "ERP", "product": "NA-100", "code": "PUMP-100", "state": "CONFIRMED", "warehouse": "Stores - VKR", "price": 85000, "currency": "RUB", "quantity": 7, "checkedAt": "2026-12-16T22:57:28.862Z"}
+{"at": "2026-12-16T22:57:29.006493+00:00", "check": "ERP", "product": "NA-160", "code": "PUMP-160", "state": "CONFIRMED", "warehouse": "Stores - VKR", "price": 124000, "currency": "RUB", "quantity": 4, "checkedAt": "2026-12-16T22:57:28.989Z"}
+{"at": "2026-12-16T22:57:29.127461+00:00", "check": "ERP", "product": "NA-250", "code": "PUMP-250", "state": "CONFIRMED", "warehouse": "Stores - VKR", "price": 168000, "currency": "RUB", "quantity": 2, "checkedAt": "2026-12-16T22:57:29.114Z"}
+{"at": "2026-12-16T22:57:30.494432+00:00", "check": "K13", "order": "SAL-ORD-2026-00001", "docstatus": 0, "quantity": 2, "total": 170000, "requests": 2, "documents": 1}
+{"at": "2026-12-16T23:00:05.323712+00:00", "check": "export", "bytes": 669892, "sourceBytes": 1532987, "requests": 21}
+{"at": "2026-12-16T23:00:12.596821+00:00", "check": "job", "id": 26, "mode": "A1", "state": "DONE", "error": null, "requests": 0, "bytes": 669892, "rows": 3}
+{"at": "2026-12-16T23:00:12.676902+00:00", "check": "E0", "mode": "A1", "id": 26, "products": 3}
+{"at": "2026-12-16T23:00:23.008840+00:00", "check": "job", "id": 27, "mode": "A2", "state": "DONE", "error": null, "requests": 21, "bytes": 1532987, "rows": 3}
+{"at": "2026-12-16T23:00:23.039839+00:00", "check": "E0", "mode": "A2", "id": 27, "products": 3}
+{"at": "2026-12-16T23:00:33.803931+00:00", "check": "job", "id": 28, "mode": "A3", "state": "DONE", "error": null, "requests": 21, "bytes": 1532987, "rows": 3}
+{"at": "2026-12-16T23:00:33.824080+00:00", "check": "E0", "mode": "A3", "id": 28, "products": 3}
+{"at": "2026-12-16T23:00:33.833886+00:00", "check": "E0-complete", "approaches": 3, "products": 3, "checksumsPerProduct": 5, "attributesPerProduct": 8}
+{"at": "2026-12-16T23:00:34.598729+00:00", "check": "job", "id": 29, "mode": "A2", "state": "FAILED", "error": "UNIT", "requests": 8, "bytes": 483346, "rows": 0}
+{"at": "2026-12-16T23:00:35.353033+00:00", "check": "job", "id": 30, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 483346, "rows": 1}
+{"at": "2026-12-16T23:00:35.353033+00:00", "check": "K3", "profileVersions": [1, 2, 3], "error": "UNIT", "restored": 30}
+{"at": "2026-12-16T23:02:42.017284+00:00", "check": "K15-price", "initial": 85000, "updated": 86000, "revision": 9}
+{"at": "2026-12-16T23:02:45.875083+00:00", "check": "K15-service", "available": 12, "state": "UNCONFIRMED"}
+{"at": "2026-12-16T23:02:49.495227+00:00", "check": "K15-recovered", "price": 85000}
+{"at": "2026-12-16T23:11:40.416708+00:00", "check": "job", "id": 46, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 483144, "rows": 1}
+{"at": "2026-12-16T23:11:40.857760+00:00", "check": "job", "id": 47, "mode": "A2", "state": "DONE", "error": null, "requests": 8, "bytes": 483346, "rows": 1}
+{"at": "2026-12-16T23:11:40.901117+00:00", "check": "K9/K12-review", "site": 12, "job": 47, "published": "A.1", "candidate": "B.1", "changed": ["NA-100-B.pdf"], "reused": true, "verifiedFiles": 4}

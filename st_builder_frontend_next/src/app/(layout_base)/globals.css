@@ -21,6 +21,9 @@ body {
 }
 
 body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f8;
+  color: #142e3e;
   display: flex;
   flex-direction: column;
   min-height: 100vh;

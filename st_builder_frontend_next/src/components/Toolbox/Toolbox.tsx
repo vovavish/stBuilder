@@ -1,3 +1,4 @@
+import { EngineeringBlock } from '@/components/engineering/Block';
 import { useState } from 'react';
 import { ROOT_NODE, useEditor } from '@craftjs/core';
 import { Text_001, Text_001DefaultProps } from '@/components/user-blocks/Text/text-001/text-001';
@@ -32,7 +33,7 @@ export const Toolbox = () => {
   const { connectors, actions, query } = useEditor();
   const [isOpen, setIsOpen] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
-    'Текстовые блоки': true,
+    'Инженерные данные': true, 'Текстовые блоки': false,
     Шапки: true,
     '3D Модели': false,
     'CAD Модели': false,
@@ -59,6 +60,10 @@ export const Toolbox = () => {
   };
 
   const sections: AccordionSection[] = [
+    {title:'Инженерные данные',components:[
+      {name:'Каталог изделий',component:EngineeringBlock,props:{kind:'catalog'}},
+      {name:'Карточка изделия',component:EngineeringBlock,props:{kind:'card'}},
+    ]},
     {
       title: 'Текстовые блоки',
       components: [

@@ -1,0 +1,7 @@
+{"at": "2026-12-16T23:04:29.121685+00:00", "check": "export", "bytes": 154822, "sourceBytes": 171339, "requests": 8}
+{"at": "2026-12-16T23:04:29.876378+00:00", "check": "job", "id": 31, "mode": "A1", "state": "FAILED", "error": "STEP", "requests": 0, "bytes": 154822, "rows": 0}
+{"at": "2026-12-16T23:04:30.981467+00:00", "check": "job", "id": 32, "mode": "A2", "state": "FAILED", "error": "STEP", "requests": 8, "bytes": 171339, "rows": 0}
+{"at": "2026-12-16T23:04:33.929634+00:00", "check": "job", "id": 33, "mode": "A3", "state": "FAILED", "error": "STEP", "requests": 9, "bytes": 179337, "rows": 0}
+{"at": "2026-12-16T23:04:33.976361+00:00", "check": "K17-invalid", "modes": ["A1", "A2", "A3"], "published": 0}
+{"at": "2026-12-16T23:04:34.741695+00:00", "check": "job", "id": 34, "mode": "A2", "state": "FAILED", "error": "STEP", "requests": 8, "bytes": 203171, "rows": 0}
+{"at": "2026-12-16T23:04:35.842526+00:00", "check": "job", "id": 35, "mode": "A2", "state": "FAILED", "error": "STEP", "requests": 8, "bytes": 201174, "rows": 0}

@@ -1,0 +1,53 @@
+{
+  "id": 16,
+  "sourceId": 2,
+  "eventId": null,
+  "mode": "A1",
+  "request": {
+    "key": "b9a0cd71cbc638c366eb3e2f417a5258e2abb6fbe008c6e7d2ed49487a6e319a",
+    "size": 154772,
+    "profile": 2,
+    "trigger": "upload",
+    "selection": []
+  },
+  "state": "FAILED",
+  "stage": "PACKAGE",
+  "createdAt": "2026-12-16T22:48:24.224Z",
+  "startedAt": "2026-12-16T22:48:24.346Z",
+  "finishedAt": "2026-12-16T22:48:24.583Z",
+  "leaseUntil": null,
+  "attempts": 1,
+  "bytes": 154772,
+  "requests": 0,
+  "trace": [
+    {
+      "at": "2026-12-16T22:48:24.402Z",
+      "code": "",
+      "bytes": 154772,
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0,
+      "elapsedMs": 1
+    },
+    {
+      "at": "2026-12-16T22:48:24.583Z",
+      "code": "",
+      "bytes": 154772,
+      "error": "PACKAGE",
+      "stage": "PACKAGE",
+      "attempt": 1,
+      "release": "",
+      "requests": 0
+    }
+  ],
+  "result": [],
+  "problem": {
+    "fix": "Проверьте CSV, относительные пути, размеры и роли файлов.",
+    "code": "PACKAGE",
+    "stage": "PACKAGE",
+    "reason": "Нарушена структура или целостность пакета.",
+    "product": "",
+    "release": ""
+  }
+}

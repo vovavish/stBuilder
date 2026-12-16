@@ -1,0 +1,6 @@
+BRIDGE_READY CATB6799090
+{"received":"2026-12-16T22:48:44.452Z","part":"NA-100","revision":"B","id":19,"duplicate":false}
+{"received":"2026-12-16T22:48:45.519Z","part":"NA-100","revision":"B","id":19,"duplicate":true}
+{"received":"2026-12-16T22:48:46.434Z","part":"NA-160","revision":"B","id":20,"duplicate":false}
+SIMULATED_LOSS NA-250
+EXTENSION_REMOVED vkr4_e19659c1def2

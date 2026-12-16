@@ -29,37 +29,39 @@ model User {
   roles Role[] @default([USER])
 
   UsersSites UsersSites[]
+  workspace  Workspace?
 
   @@map("users")
 }
 
 model Layouts {
-  id            Int    @id @default(autoincrement())
+  id            Int     @id @default(autoincrement())
   name          String
-  description   String @default("default description")
-  path_to_image String @default("1737230908287-767188248.png")
+  description   String  @default("default description")
+  path_to_image String  @default("1737230908287-767188248.png")
   layout_data   String
   isPublished   Boolean @default(false)
 }
 
 model UsersSites {
-  id           Int     @id @default(autoincrement())
-  user         User    @relation(fields: [user_id], references: [id])
+  id           Int          @id @default(autoincrement())
+  user         User         @relation(fields: [user_id], references: [id])
   user_id      Int
   site_name    String
-  site_address String? @unique
-  pages        Page[]  // Связь с множеством страниц
+  site_address String?      @unique
+  engineering  SiteCatalog?
+  pages        Page[] // Связь с множеством страниц
 }
 
 model Page {
-  id             Int            @id @default(autoincrement())
-  userSite       UsersSites     @relation(fields: [user_site_id], references: [id])
+  id             Int             @id @default(autoincrement())
+  userSite       UsersSites      @relation(fields: [user_site_id], references: [id])
   user_site_id   Int
-  page_name      String         // Название страницы (например, "Home", "About")
-  page_slug      String         // URL-часть (например, "home", "about")
-  page_data      String         
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  page_name      String // Название страницы (например, "Home", "About")
+  page_slug      String // URL-часть (например, "home", "about")
+  page_data      String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
   publishedPages PublishedPages? // Связь с опубликованной версией (один-к-одному)
 
   @@unique([user_site_id, page_slug], name: "site_page_slug_unique")
@@ -67,11 +69,11 @@ model Page {
 }
 
 model PublishedPages {
-  id           Int      @id @default(autoincrement())
-  page         Page     @relation(fields: [page_id], references: [id])
-  page_id      Int      @unique // Связь с черновиком страницы
-  published_data String   // Данные опубликованной версии страницы (HTML, JSON и т.д.)
-  publishedAt  DateTime @default(now()) // Дата публикации
+  id             Int      @id @default(autoincrement())
+  page           Page     @relation(fields: [page_id], references: [id])
+  page_id        Int      @unique // Связь с черновиком страницы
+  published_data String // Данные опубликованной версии страницы (HTML, JSON и т.д.)
+  publishedAt    DateTime @default(now()) // Дата публикации
 }
 
 enum Role {
@@ -83,4 +85,249 @@ model File {
   id        Int      @id @default(autoincrement())
   path      String
   createdAt DateTime @default(now())
+}
+
+// One workspace per site owner in the existing authentication model.
+model Workspace {
+  id       Int           @id @default(autoincrement())
+  ownerId  Int           @unique
+  owner    User          @relation(fields: [ownerId], references: [id])
+  catalogs SiteCatalog[]
+}
+
+model SiteCatalog {
+  siteId       Int                 @id
+  site         UsersSites          @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  workspaceId  Int
+  workspace    Workspace           @relation(fields: [workspaceId], references: [id])
+  sources      EngineeringSource[]
+  products     Product[]
+  publications Publication[]
+  orders       CustomerRequest[]
+}
+
+model EngineeringSource {
+  id            Int                @id @default(autoincrement())
+  siteId        Int
+  catalog       SiteCatalog        @relation(fields: [siteId], references: [siteId], onDelete: Cascade)
+  kind          String
+  externalSpace String
+  credentialRef String
+  mode          String             @default("MANUAL")
+  nextCheck     DateTime?
+  lastCheck     DateTime?
+  selection     String[]
+  bindings      ExternalBinding[]
+  mappings      MappingProfile[]
+  jobs          IntegrationRun[]
+  events        IntegrationEvent[]
+
+  @@unique([siteId, kind])
+  @@index([nextCheck])
+}
+
+model ExternalBinding {
+  id          Int               @id @default(autoincrement())
+  sourceId    Int
+  source      EngineeringSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  externalKey String
+  productId   Int
+  product     Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, externalKey])
+  @@unique([sourceId, productId])
+}
+
+model Product {
+  id           Int                  @id @default(autoincrement())
+  siteId       Int
+  catalog      SiteCatalog          @relation(fields: [siteId], references: [siteId], onDelete: Cascade)
+  code         String
+  bindings     ExternalBinding[]
+  revisions    ProductRevision[]
+  publications Publication[]
+  offers       CommercialSnapshot[]
+
+  @@unique([siteId, code])
+}
+
+model MappingProfile {
+  id        Int               @id @default(autoincrement())
+  sourceId  Int
+  source    EngineeringSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  version   Int
+  rules     Json
+  snapshots ReleaseSnapshot[]
+
+  @@unique([sourceId, version])
+}
+
+model ReleaseSnapshot {
+  id          Int              @id @default(autoincrement())
+  profileId   Int
+  profile     MappingProfile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  externalKey String
+  release     String
+  iteration   Int
+  sourceName  String
+  fingerprint String
+  createdAt   DateTime         @default(now())
+  attributes  AttributeValue[]
+  files       AssetVersion[]
+  revision    ProductRevision?
+
+  @@unique([profileId, externalKey, release, iteration])
+}
+
+model AttributeValue {
+  id         Int             @id @default(autoincrement())
+  snapshotId Int
+  snapshot   ReleaseSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  field      String
+  rawValue   String
+  rawUnit    String
+  name       String
+  value      String
+  unit       String
+  factor     String
+
+  @@unique([snapshotId, name])
+}
+
+model AssetVersion {
+  id         Int             @id @default(autoincrement())
+  snapshotId Int
+  snapshot   ReleaseSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  role       String
+  name       String
+  origin     String
+  bytes      Int
+  sha256     String
+  members    RevisionFile[]
+  derived    DerivedAsset[]
+
+  @@unique([snapshotId, role])
+}
+
+model DerivedAsset {
+  id        Int          @id @default(autoincrement())
+  assetId   Int
+  asset     AssetVersion @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  inputHash String
+  profile   String
+  sha256    String
+  bytes     Int
+  metrics   Json
+
+  @@unique([assetId, profile])
+  @@index([inputHash, profile])
+}
+
+enum RevisionStatus {
+  READY
+  REJECTED
+  PUBLISHED
+  WITHDRAWN
+}
+
+model ProductRevision {
+  id           Int             @id @default(autoincrement())
+  productId    Int
+  product      Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  snapshotId   Int             @unique
+  snapshot     ReleaseSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  composition  String
+  state        RevisionStatus  @default(READY)
+  createdAt    DateTime        @default(now())
+  members      RevisionFile[]
+  publications Publication[]
+
+  @@unique([productId, composition])
+}
+
+model RevisionFile {
+  revisionId Int
+  revision   ProductRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  assetId    Int
+  asset      AssetVersion    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  role       String
+
+  @@id([revisionId, role])
+}
+
+model Publication {
+  id           Int             @id @default(autoincrement())
+  siteId       Int
+  catalog      SiteCatalog     @relation(fields: [siteId], references: [siteId], onDelete: Cascade)
+  productId    Int
+  product      Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  revisionId   Int
+  revision     ProductRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  approvedBy   Int
+  createdAt    DateTime        @default(now())
+  supersededAt DateTime?
+  manifest     Json
+
+  @@index([siteId, supersededAt])
+}
+
+model IntegrationEvent {
+  id         Int               @id @default(autoincrement())
+  source     EngineeringSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId   Int
+  eventKey   String
+  receivedAt DateTime          @default(now())
+  job        IntegrationRun?
+
+  @@unique([sourceId, eventKey])
+}
+
+model IntegrationRun {
+  id         Int               @id @default(autoincrement())
+  source     EngineeringSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId   Int
+  eventId    Int?              @unique
+  event      IntegrationEvent? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  mode       String
+  request    Json
+  state      String            @default("QUEUED")
+  stage      String            @default("QUEUE")
+  createdAt  DateTime          @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+  leaseUntil DateTime?
+  attempts   Int               @default(0)
+  bytes      Int               @default(0)
+  requests   Int               @default(0)
+  trace      Json              @default("[]")
+  result     Json              @default("[]")
+  problem    Json?
+
+  @@index([state, leaseUntil])
+  @@index([sourceId, createdAt])
+}
+
+model CommercialSnapshot {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  price     Decimal  @db.Decimal(16, 2)
+  currency  String
+  quantity  Decimal  @db.Decimal(16, 3)
+  warehouse String
+  checkedAt DateTime @default(now())
+
+  @@index([productId, checkedAt])
+}
+
+model CustomerRequest {
+  id          String      @id @default(uuid())
+  siteId      Int
+  site        SiteCatalog @relation(fields: [siteId], references: [siteId], onDelete: Cascade)
+  externalKey String
+  fingerprint String
+  orderNo     String?
+  createdAt   DateTime    @default(now())
+
+  @@unique([siteId, externalKey])
 }

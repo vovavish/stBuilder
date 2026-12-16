@@ -24,6 +24,7 @@ async function bootstrap() {
 
       if (
         allowedOrigins.includes(origin) ||
+        /^http:\/\/[a-zA-Z0-9-]+\.localhost:(3001|3101)$/.test(origin) ||
         /^https?:\/\/([a-zA-Z0-9-]+\.)*stbuilder\.ru(:\d+)?$/.test(origin)
       ) {
         callback(null, true);

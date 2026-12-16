@@ -1,4 +1,5 @@
 import React from 'react';
+import { Catalog } from '@/components/engineering/Catalog';
 import lz from 'lzutf8';
 
 import { Container_public } from '@/components/user-blocks/Container_public';
@@ -30,6 +31,7 @@ interface CraftNode {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const componentMap: { [key: string]: React.ComponentType<any> } = {
+  EngineeringBlock: Catalog,
   Text_001: Text_001_public,
   Container: Container_public,
   Advantages_001: Advantages_001_public,
@@ -50,15 +52,15 @@ async function getSiteData(siteName: string, pageSlug: string): Promise<PublishP
   return site_data;
 }
 
-function renderNode(nodeData: CraftNode, nodes: Record<string, CraftNode>): React.ReactNode {
+function renderNode(nodeData: CraftNode, nodes: Record<string, CraftNode>, slug: string): React.ReactNode {
   const { type, props, nodes: childNodeIds } = nodeData;
   const Component = componentMap[type.resolvedName];
   if (!Component) {
     return <div>Component &quot;{type.resolvedName}&quot; not implemented</div>;
   }
 
-  const children = childNodeIds?.map((childId) => renderNode(nodes[childId], nodes)) || [];
-  return React.createElement(Component, props, ...children);
+  const children = childNodeIds?.map((childId) => renderNode(nodes[childId], nodes, slug)) || [];
+  return React.createElement(Component, type.resolvedName==='EngineeringBlock'?{...props,slug}:props, ...children);
 }
 
 interface SubdomainPageProps {
@@ -90,7 +92,7 @@ const SubdomainPage: NextPage<SubdomainPageProps> = async ({ params }) => {
     const jsonData: Record<string, CraftNode> = JSON.parse(decompressed);
 
     const rootNode = jsonData['ROOT'];
-    const renderedContent = renderNode(rootNode, jsonData);
+    const renderedContent = renderNode(rootNode, jsonData,siteName);
 
     return <>{renderedContent}</>;
   } catch (error) {
