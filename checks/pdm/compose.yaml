@@ -1,0 +1,82 @@
+name: stbuilder-r1
+services:
+  db:
+    image: postgres:13.1-alpine
+    environment:
+      POSTGRES_USER: plm_r1
+      POSTGRES_PASSWORD: ${PLM_DB_PASSWORD:?run init.sh}
+      POSTGRES_DB: docdokuplm
+    volumes: [ "pg:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plm_r1 -d docdokuplm"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:6.6.1
+    environment:
+      discovery.type: single-node
+      cluster.name: plm-r1
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    volumes: [ "index:/usr/share/elasticsearch/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+  receiver:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/receiver.py"]
+    volumes: [ "./receiver.py:/app/receiver.py:ro" ]
+    read_only: true
+    user: "65534:65534"
+  smtp:
+    image: mailhog/mailhog:v1.0.1
+  back:
+    image: docdoku/docdoku-plm-server:2.6.2
+    depends_on:
+      db: {condition: service_healthy}
+      es: {condition: service_healthy}
+      smtp: {condition: service_started}
+    environment:
+      DOCDOKU_PLM_CODEBASE: http://localhost:18000
+      DATABASE_SERVER_NAME: db
+      DATABASE_NAME: docdokuplm
+      DATABASE_USER: plm_r1
+      DATABASE_PWD: ${PLM_DB_PASSWORD}
+      ES_SERVER_URI: http://es:9200
+      ES_PREFIX: plmr1
+      ES_SERVER_USERNAME: ""
+      ES_SERVER_PWD: ""
+      ES_SERVER_AWS_SERVICE: ""
+      ES_SERVER_AWS_REGION: ""
+      ES_SERVER_AWS_KEY: ""
+      ES_SERVER_AWS_SECRET: ""
+      SMTP_HOST: smtp
+      SMTP_PORT: 1025
+      SMTP_USER: DocDokuPLM
+      SMTP_FROM_ADDR: noreply@localhost
+      JWT_ENABLED: "true"
+      JWT_KEY: ${PLM_JWT}
+      SESSION_ENABLED: "false"
+      BASIC_AUTH_ENABLED: "true"
+      KEYSTORE_KEY_ALIAS: plmr1
+      KEYSTORE_PASS: ${PLM_STORE}
+      KEYSTORE_KEY_PASS: ${PLM_STORE}
+      KEYSTORE_TYPE: PKCS12
+      HEAP_SIZE: 1500m
+      DEBUG: "false"
+    volumes:
+      - ./keystore:/opt/payara41/keystore:ro
+      - vault:/var/lib/docdoku/vault
+      - conversions:/var/lib/docdoku/conversions
+    ports: [ "127.0.0.1:18001:8080" ]
+  front:
+    image: docdoku/docdoku-plm-front:2.6.2
+    volumes: [ "./front.json:/usr/share/nginx/html/webapp.properties.json:ro" ]
+    ports: [ "127.0.0.1:18000:80" ]
+volumes:
+  pg:
+  index:
+  vault:
+  conversions:

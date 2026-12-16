@@ -1,0 +1,6 @@
+back Up 9 minutes
+db Up 9 minutes (healthy)
+es Up 9 minutes (healthy)
+front Up 9 minutes
+receiver Up 3 minutes
+smtp Up 9 minutes

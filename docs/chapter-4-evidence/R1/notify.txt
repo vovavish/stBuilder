@@ -1,0 +1,21 @@
+BEGIN
+DO
+CREATE FUNCTION
+CREATE TRIGGER
+COMMIT
+LISTEN
+LISTENER_READY
+ pg_sleep
+----------
+
+(1 row)
+
+Asynchronous notification "stbuilder_r1_release" with payload "{"kind" : "part.released", "workspace" : "VKRAAEC7F19", "part" : "NA-100", "revision" : "A", "releaseDate" : "2026-12-16T21:08:36.953"}" received from server process with PID 129.
+Asynchronous notification "stbuilder_r1_release" with payload "{"kind" : "part.released", "workspace" : "VKRAAEC7F19", "part" : "NA-100", "revision" : "B", "releaseDate" : "2026-12-16T21:08:44.589"}" received from server process with PID 129.
+UNLISTEN
+BEGIN
+DROP TRIGGER
+DROP FUNCTION
+COMMIT
+EXTENSION_REMOVED
+Triggers remaining: 0

@@ -1,0 +1,344 @@
+{
+  "utc": "2026-12-16T21:07:38.619453+00:00",
+  "api": "http://127.0.0.1:18001/docdoku-plm-server-rest/api",
+  "workspace": "VKR5175C238",
+  "part": "NA-100",
+  "anonymousStep": 400,
+  "readerAdmin": false,
+  "readerReadOnly": true,
+  "revisions": [
+    {
+      "version": "A",
+      "status": "RELEASED",
+      "iteration": 1,
+      "attrs": {
+        "length_mm": 770.0,
+        "width_mm": 320.0,
+        "height_mm": 390.0,
+        "flow_m3_h": 100.0
+      },
+      "passport": "NA-100-A.pdf",
+      "excluded": [],
+      "files": {
+        "NA-100.step": {
+          "fullName": "VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.step",
+          "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+          "bytes": 312283
+        },
+        "NA-100.dxf": {
+          "fullName": "VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.dxf",
+          "sha256": "90f0b0e75f98e7eb38995921108153515350cbd5bea33d9de28404db07752733",
+          "bytes": 6731
+        },
+        "NA-100-A.pdf": {
+          "fullName": "VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100-A.pdf",
+          "sha256": "3bb18e2cab2afa4a2522dc80f3b5ea052255cd25e4b78ec91e138b9f230d507d",
+          "bytes": 87939
+        }
+      }
+    },
+    {
+      "version": "B",
+      "status": "RELEASED",
+      "iteration": 1,
+      "attrs": {
+        "length_mm": 770.0,
+        "width_mm": 320.0,
+        "height_mm": 390.0,
+        "flow_m3_h": 105.0
+      },
+      "passport": "NA-100-B.pdf",
+      "excluded": [
+        "NA-100-A.pdf"
+      ],
+      "files": {
+        "NA-100.step": {
+          "fullName": "VKR5175C238/parts/NA-100/B/1/NA-100.step",
+          "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+          "bytes": 312283
+        },
+        "NA-100.dxf": {
+          "fullName": "VKR5175C238/parts/NA-100/B/1/NA-100.dxf",
+          "sha256": "90f0b0e75f98e7eb38995921108153515350cbd5bea33d9de28404db07752733",
+          "bytes": 6731
+        },
+        "NA-100-B.pdf": {
+          "fullName": "VKR5175C238/parts/NA-100/B/1/attachedfiles/NA-100-B.pdf",
+          "sha256": "d47c9d99f7ff40c503a5ffe97a79363b1ddfa4b9c1adaad4b32b79cb4deeede9",
+          "bytes": 87939
+        }
+      }
+    }
+  ],
+  "oldRereadEqual": true,
+  "operations": [
+    {
+      "utc": "2026-12-16T21:07:19.787088+00:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:19.799087+00:00",
+      "method": "GET",
+      "path": "/accounts/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.339886+00:00",
+      "method": "POST",
+      "path": "/workspaces",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.351062+00:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.361062+00:00",
+      "method": "GET",
+      "path": "/accounts/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.449206+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/add-user",
+      "status": 204
+    },
+    {
+      "utc": "2026-12-16T21:07:22.527464+00:00",
+      "method": "POST",
+      "path": "/workspaces/VKR5175C238/webhooks",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.549280+00:00",
+      "method": "POST",
+      "path": "/workspaces/VKR5175C238/tags",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.607962+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/users/reader/tag-subscriptions/catalog",
+      "status": 201
+    },
+    {
+      "utc": "2026-12-16T21:07:22.664533+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/user-access",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.748892+00:00",
+      "method": "POST",
+      "path": "/workspaces/VKR5175C238/parts",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.770546+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.889032+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A/iterations/1",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:22.992609+00:00",
+      "method": "POST",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles",
+      "status": 204
+    },
+    {
+      "utc": "2026-12-16T21:07:23.058773+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A/tags",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:25.111245+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A/checkin",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:27.134447+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A/release",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.191385+00:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.206385+00:00",
+      "method": "GET",
+      "path": "/accounts/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.219385+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/memberships/users/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.245391+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.278385+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.step",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.696869+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.dxf",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.718868+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100-A.pdf",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.800869+00:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.815869+00:00",
+      "method": "GET",
+      "path": "/accounts/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:30.959491+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A/newVersion",
+      "status": 204
+    },
+    {
+      "utc": "2026-12-16T21:07:31.053190+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:31.135919+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B/iterations/1",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:31.214047+00:00",
+      "method": "POST",
+      "path": "/files/VKR5175C238/parts/NA-100/B/1/attachedfiles",
+      "status": 201
+    },
+    {
+      "utc": "2026-12-16T21:07:31.274880+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B/tags",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:33.311343+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B/checkin",
+      "status": 200
+    },
+    {
+      "transition": "B before release",
+      "status": "WIP"
+    },
+    {
+      "utc": "2026-12-16T21:07:35.335931+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:35.377929+00:00",
+      "method": "PUT",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B/release",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.436817+00:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.447819+00:00",
+      "method": "GET",
+      "path": "/accounts/me",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.464819+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-B",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.486155+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/B/1/NA-100.step",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.505153+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/B/1/NA-100.dxf",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.523153+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/B/1/attachedfiles/NA-100-B.pdf",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.544752+00:00",
+      "method": "GET",
+      "path": "/workspaces/VKR5175C238/parts/NA-100-A",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.576027+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.step",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.598655+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100.dxf",
+      "status": 200
+    },
+    {
+      "utc": "2026-12-16T21:07:38.619453+00:00",
+      "method": "GET",
+      "path": "/files/VKR5175C238/parts/NA-100/A/1/attachedfiles/NA-100-A.pdf",
+      "status": 200
+    }
+  ]
+}
