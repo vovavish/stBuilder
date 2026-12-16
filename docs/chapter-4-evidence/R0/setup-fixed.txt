@@ -1,0 +1,23 @@
+PostgreSQL ready on 127.0.0.1:55432 / st_builder_r0
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 93ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to react to database changes in your app as they happen? Discover how with Pulse: https://pris.ly/tip-1-pulse
+
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "st_builder_r0", schema "public" at "127.0.0.1:55432"
+
+22 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "st_builder_r0", schema "public" at "127.0.0.1:55432"
+
+22 migrations found in prisma/migrations
+
+Database schema is up to date!
+No difference detected.

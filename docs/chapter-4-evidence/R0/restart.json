@@ -1,0 +1,12 @@
+[
+  {
+    "url": "http://r0-8ca73879.localhost:3001/pumps",
+    "status": 200,
+    "revision2": true
+  },
+  {
+    "url": "http://r0-d7484eea.localhost:3001/",
+    "status": 200,
+    "revision2": true
+  }
+]

@@ -1,0 +1,93 @@
+PostgreSQL ready on 127.0.0.1:55432 / st_builder_r0
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 107ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Easily identify and fix slow SQL queries in your app. Optimize helps you enhance your visibility: https://pris.ly/--optimize
+
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "st_builder_r0", schema "public" at "127.0.0.1:55432"
+
+22 migrations found in prisma/migrations
+
+Applying migration `20241115125826_init`
+Applying migration `20241115170114_init`
+Applying migration `20241115194425_init`
+Applying migration `20241115223445_init`
+Applying migration `20241115223700_init`
+Applying migration `20241115233020_fix_name_neccecary`
+Applying migration `20241116001704_fix_name_neccecary`
+Applying migration `20241201200035_update_users_table`
+Applying migration `20250117134643_update_to_string`
+Applying migration `20250117140419_add_site_address_field`
+Applying migration `20250117140748_address_site_not_neccesery`
+Applying migration `20250117142849_add_site_name`
+Applying migration `20250118195902_add_file`
+Applying migration `20250118203303_add_desc_and_path`
+Applying migration `20250118204349_layout`
+Applying migration `20250327221552_update_usersites_to_publishedsites_one_to_one`
+Applying migration `20250403200846_add_pages`
+Applying migration `20250403202312_add_pages2`
+Applying migration `20250403205154_add_pages3`
+Applying migration `20250404002601_add_pages4`
+Applying migration `20250404011006_add_pages5`
+Applying migration `20250406161524_upd_layout_published`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20241115125826_init/
+    └─ migration.sql
+  └─ 20241115170114_init/
+    └─ migration.sql
+  └─ 20241115194425_init/
+    └─ migration.sql
+  └─ 20241115223445_init/
+    └─ migration.sql
+  └─ 20241115223700_init/
+    └─ migration.sql
+  └─ 20241115233020_fix_name_neccecary/
+    └─ migration.sql
+  └─ 20241116001704_fix_name_neccecary/
+    └─ migration.sql
+  └─ 20241201200035_update_users_table/
+    └─ migration.sql
+  └─ 20250117134643_update_to_string/
+    └─ migration.sql
+  └─ 20250117140419_add_site_address_field/
+    └─ migration.sql
+  └─ 20250117140748_address_site_not_neccesery/
+    └─ migration.sql
+  └─ 20250117142849_add_site_name/
+    └─ migration.sql
+  └─ 20250118195902_add_file/
+    └─ migration.sql
+  └─ 20250118203303_add_desc_and_path/
+    └─ migration.sql
+  └─ 20250118204349_layout/
+    └─ migration.sql
+  └─ 20250327221552_update_usersites_to_publishedsites_one_to_one/
+    └─ migration.sql
+  └─ 20250403200846_add_pages/
+    └─ migration.sql
+  └─ 20250403202312_add_pages2/
+    └─ migration.sql
+  └─ 20250403205154_add_pages3/
+    └─ migration.sql
+  └─ 20250404002601_add_pages4/
+    └─ migration.sql
+  └─ 20250404011006_add_pages5/
+    └─ migration.sql
+  └─ 20250406161524_upd_layout_published/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "st_builder_r0", schema "public" at "127.0.0.1:55432"
+
+22 migrations found in prisma/migrations
+
+Database schema is up to date!
+No difference detected.

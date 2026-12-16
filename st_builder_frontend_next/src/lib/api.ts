@@ -36,7 +36,6 @@ api.interceptors.response.use((response) => response, async (error) => {
       } else {
         localStorage.setItem('accessToken', session?.accessToken ?? '');
   
-        console.log(session?.refreshToken);
   
         return api.request(originalRequest);
       }

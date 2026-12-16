@@ -1,5 +1,6 @@
 'use client';
 
+import { siteDomain } from '@/lib/siteUrl';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { observer } from 'mobx-react-lite';
@@ -80,7 +81,7 @@ const CreateSite = observer(() => {
                 pattern="[a-z0-9-]+"
                 title="Только латинские буквы в нижнем регистре, цифры и дефисы"
               />
-              <span className={styles.addressSuffix}>.stbuilder.ru</span>
+              <span className={styles.addressSuffix}>.{siteDomain}</span>
             </div>
           </div>
           

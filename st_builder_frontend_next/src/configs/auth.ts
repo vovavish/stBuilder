@@ -35,8 +35,8 @@ export const authOptions: AuthOptions = {
             };
           }
           return null;
-        } catch (error) {
-          console.error(error);
+        } catch {
+          console.error("Authentication request failed");
           return null;
         }
       },
@@ -72,8 +72,8 @@ export const authOptions: AuthOptions = {
             refreshToken: refresh_token,
             accessTokenExpires: decoded.exp,
           };
-        } catch (error) {
-          console.error(error);
+        } catch {
+          console.error("Authentication request failed");
           return { ...token, error: "RefreshAccessTokenError" };
         }
       }

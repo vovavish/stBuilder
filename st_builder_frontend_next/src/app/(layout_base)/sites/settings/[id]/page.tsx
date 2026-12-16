@@ -1,5 +1,6 @@
 'use client';
 
+import { siteDomain, publishedUrlFor } from '@/lib/siteUrl';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { observer } from 'mobx-react-lite';
@@ -87,7 +88,7 @@ const SiteSettings = observer(() => {
                   placeholder="Введите адрес сайта"
                   required
                 />
-                <span className={styles.addressSuffix}>.stbuilder.ru</span>
+                <span className={styles.addressSuffix}>.{siteDomain}</span>
               </div>
             </div>
             
@@ -117,7 +118,7 @@ const SiteSettings = observer(() => {
                     <div className={styles.pageActions}>
                       {page.publishedPages &&
                         <Link 
-                        href={`http://${siteAddress}.stbuilder.ru/${page.page_slug}`} 
+                        href={publishedUrlFor(siteAddress, page.page_slug)}
                         target="_blank"
                         className={styles.pageLink}
                         >

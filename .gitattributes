@@ -1,0 +1,6 @@
+*.step binary
+*.glb binary
+*.dxf binary
+*.pdf binary
+*.sh text eol=lf
+checks/step/config.json -text

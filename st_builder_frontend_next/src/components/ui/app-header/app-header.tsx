@@ -1,5 +1,6 @@
 "use client";
 
+import { publishedUrlFor } from "@/lib/siteUrl";
 import { FC, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,7 +40,7 @@ export const AppHeaderUI: FC = () => {
         throw new Error("Не удалось получить данные сайта");
       }
       
-      const url = `${publishedPage.page.userSite.site_address}.stbuilder.ru/${publishedPage.page.page_slug}`;
+      const url = publishedUrlFor(publishedPage.page.userSite.site_address, publishedPage.page.page_slug);
       setPublishedUrl(url);
       
     } catch (err) {
@@ -151,7 +152,7 @@ export const AppHeaderUI: FC = () => {
                 <div className={styles.publishedUrlContainer}>
                   <p>Адрес опубликованной страницы:</p>
                   <a 
-                    href={`https://${publishedUrl}`} 
+                    href={publishedUrl}
                     target="_blank" 
                     rel="noopener noreferrer"
                     className={styles.publishedUrl}

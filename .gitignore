@@ -1,0 +1,4 @@
+/.local/
+/evidence-local/
+**/node_modules/
+**/__pycache__/

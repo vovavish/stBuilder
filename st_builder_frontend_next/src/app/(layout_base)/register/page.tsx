@@ -3,13 +3,12 @@
 import { FC, FormEventHandler, useState, Suspense } from "react";
 import { useStore } from "@/hooks/useStore";
 import { RegisterUI } from "@/components/ui/pages/register";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Preloader } from "@/components/ui/preloader";
 
 const RegisterContent: FC = () => {
   const { authStore } = useStore();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/';
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +29,8 @@ const RegisterContent: FC = () => {
       });
 
       if (res?.ok) {
-        router.push(callbackUrl);
+        // Avoid the anonymous /sites redirect cached by Link prefetch.
+        window.location.assign(res.url || '/');
       } else {
         setError('Ошибка при входе после регистрации');
       }

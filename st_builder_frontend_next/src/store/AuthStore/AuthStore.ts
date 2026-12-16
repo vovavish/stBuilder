@@ -35,7 +35,6 @@ export class AuthStore {
     try {
       this._isUserLoading = true;
       const response = await ApiAuthController.signIn(email, password);
-      console.log(response);
       localStorage.setItem('accessToken', response.access_token);
       localStorage.setItem('refreshToken', response.refresh_token);
       this._user = response.userDto;
@@ -51,7 +50,6 @@ export class AuthStore {
     try {
       this._isUserLoading = true;
       const response = await ApiAuthController.signUp(email, password);
-      console.log(response);
       localStorage.setItem('accessToken', response.access_token);
       localStorage.setItem('refreshToken', response.refresh_token);
       this._user = response.userDto;
@@ -65,8 +63,7 @@ export class AuthStore {
 
   async logout() {
     try {
-      const response = await ApiAuthController.logout();
-      console.log(response);
+      await ApiAuthController.logout();
       localStorage.removeItem('accessToken');
       localStorage.removeItem('refreshToken');
       this._user = null;
@@ -84,7 +81,6 @@ export class AuthStore {
           'Authorization': `Bearer ${localStorage.getItem('refreshToken')}`
         }
       });
-      console.log(response);
       localStorage.setItem('accessToken', response.data.access_token);
       localStorage.setItem('refreshToken', response.data.refresh_token);
       runInAction(() => {

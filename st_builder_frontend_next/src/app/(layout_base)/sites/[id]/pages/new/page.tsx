@@ -1,5 +1,6 @@
 'use client';
 
+import { siteDomain } from '@/lib/siteUrl';
 import { useParams, useRouter } from 'next/navigation';
 import { observer } from 'mobx-react-lite';
 import { useStore } from '@/hooks/useStore';
@@ -14,7 +15,8 @@ import { Preloader } from '@/components/ui/preloader';
 
 import { Text_001 } from '@/components/user-blocks/Text/text-001/text-001';
 import { Header_001 } from '@/components/user-blocks/Headers/header-001/header-001';
-import { Title_001 } from '@/components/user-blocks/Titels/title-001/title-001';
+import lz from 'lzutf8';
+import { Title_001, Title_001DefaultProps } from '@/components/user-blocks/Titels/title-001/title-001';
 import { Advantages_001 } from '@/components/user-blocks/Advantages/advantages-001/advantages-001';
 import { Container } from '@/components/user-blocks/Container';
 import { Model_3D_001 } from '@/components/user-blocks/3D-Models/3d-model-001/3d-model-001';
@@ -27,6 +29,20 @@ import { Header_002 } from '@/components/user-blocks/Headers/header-002/header-0
 import { Link_001 } from '@/components/user-blocks/Navigation/Link_001/link-001';
 import { Link_002 } from '@/components/user-blocks/Navigation/Link_002/Link_002';
 import Image from 'next/image';
+
+// A clean database has no published templates. Reuse the standard Craft blocks.
+function starterLayout(): UserLayoutByIdResponse {
+  const nodes = {
+    ROOT: { type: { resolvedName: 'Container' }, isCanvas: true,
+      props: { background: '#ffffff', paddingX: 0, paddingY: 20 },
+      displayName: 'Container', custom: {}, hidden: false, nodes: ['title'], linkedNodes: {} },
+    title: { type: { resolvedName: 'Title_001' }, isCanvas: false,
+      props: Title_001DefaultProps, displayName: 'Title_001', custom: {}, parent: 'ROOT',
+      hidden: false, nodes: [], linkedNodes: {} },
+  };
+  return { id: 'starter', name: 'Заголовок и текст', description: '', path_to_image: '',
+    layout_data: lz.encodeBase64(lz.compress(JSON.stringify(nodes))) };
+}
 
 const CreatePage = observer(() => {
   const params = useParams();
@@ -49,6 +65,12 @@ const CreatePage = observer(() => {
       try {
         await userSitesStore.getUserSiteById(siteId);
         await userLayoutsStore.getUserLayouts();
+        if (!userLayoutsStore.userLayouts.length) {
+          const layout = starterLayout();
+          setSelectedLayout(layout);
+          setFormData(prev => ({ ...prev, page_data: layout.layout_data }));
+          return;
+        }
         await userLayoutsStore.getUserLayoutById(userLayoutsStore.userLayouts[0].id);
         setFormData(prev => ({
           ...prev,
@@ -178,7 +200,7 @@ const CreatePage = observer(() => {
               </label>
               <div className={styles.slugContainer}>
                 <span className={styles.slugPrefix}>
-                  {userSitesStore.userSiteById?.site_address}.stbuilder.ru/
+                  {userSitesStore.userSiteById?.site_address}.{siteDomain}/
                 </span>
                 <input
                   type="text"
@@ -196,6 +218,9 @@ const CreatePage = observer(() => {
 
             <h2 className={styles.sectionTitle}>Выберите шаблон</h2>
             <div className={styles.templatesGrid}>
+              {selectedLayout?.id === 'starter' && (
+                <div className={`${styles.templateCard} ${styles.selected}`}>{selectedLayout.name}</div>
+              )}
               {userLayoutsStore.userLayouts.map((layout) => (
                 <div
                   key={layout.id}

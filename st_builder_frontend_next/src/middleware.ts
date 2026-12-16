@@ -8,7 +8,8 @@ export default function middleware(req: NextRequestWithAuth) {
   const isRootDomain =
     host === 'stbuilder.ru' ||
     host === 'stbuilder.ru:3001' ||
-    host === 'localhost:3001' ||
+    host === (process.env.NEXT_PUBLIC_SITE_DOMAIN || 'localhost:3001') ||
+    host === '127.0.0.1:3001' ||
     subdomain === 'www';
 
   console.log('Middleware - Host:', host);
@@ -20,6 +21,8 @@ export default function middleware(req: NextRequestWithAuth) {
     url.pathname = `/${subdomain}${url.pathname === '/' ? '' : url.pathname}`;
     return NextResponse.rewrite(url);
   }
+
+  if (req.nextUrl.pathname === '/') return NextResponse.next();
 
   const authMiddleware = withAuth(
     function authMiddleware(req: NextRequestWithAuth) {
@@ -41,5 +44,5 @@ export default function middleware(req: NextRequestWithAuth) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|static|favicon.ico|register|login|terms|$|assets).*)'],
+  matcher: ['/((?!api|_next|static|favicon.ico|register|login|terms|assets).*)'],
 };
