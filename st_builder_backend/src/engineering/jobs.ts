@@ -121,6 +121,7 @@ export class Jobs implements OnModuleInit, OnModuleDestroy {
     const trace: Record<string, unknown>[] = (job.trace as Record<string, unknown>[]) || [];
     const meter = zero(),
       result = [];
+    let lastFlush = 0;
     const started = performance.now(),
       attempt = job.attempts + 1;
     let stage = 'START',
@@ -139,10 +140,16 @@ export class Jobs implements OnModuleInit, OnModuleDestroy {
         elapsedMs: Math.round(performance.now() - started),
         ...meter,
       });
-      await this.db.integrationRun.update({
-        where,
-        data: { stage, trace: json(trace), leaseUntil: lease(), ...meter },
-      });
+      // Keep every observation, but checkpoint large traces in batches. Rewriting a
+      // growing JSON document at every transition made the write volume quadratic.
+      const now = performance.now();
+      if (trace.length <= 12 || name === 'READY' || now - lastFlush >= 15000) {
+        await this.db.integrationRun.update({
+          where,
+          data: { stage, trace: json(trace), leaseUntil: lease(), ...meter },
+        });
+        lastFlush = now;
+      }
     };
     try {
       const profile = await this.db.mappingProfile.findFirstOrThrow({
