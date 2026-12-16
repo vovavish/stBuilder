@@ -3,4 +3,4 @@
 *.dxf binary
 *.pdf binary
 *.sh text eol=lf
-checks/step/config.json -text
+checks/step/config.json -text whitespace=cr-at-eol

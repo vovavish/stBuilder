@@ -1,0 +1,120 @@
+{
+  "utc": "2026-12-16T20:55:45.457Z",
+  "node": "v22.14.0",
+  "config": {
+    "toleranceMm": 0.5,
+    "coordinateMap": "STEP mm XYZ -> glTF m X,Z,-Y",
+    "occt": {
+      "linearUnit": "millimeter",
+      "linearDeflectionType": "absolute_value",
+      "linearDeflection": 0.15,
+      "angularDeflection": 0.3
+    }
+  },
+  "models": [
+    {
+      "source": "NA-100.step",
+      "sha256": "412cd9961c42c8d8f6ee2b2346a15f291c72b9273af5007052fcf75715d90280",
+      "configSha256": "865025384c93d045445aad2e13214fa0cdf2a4b900671b47bfc8414d10d34315",
+      "occtImportJs": "0.0.23",
+      "file": "NA-100.glb",
+      "glbSha256": "e9cc7ed57c3ba87177d4eaa4e385ee62e9407f425839bf5270360bd5689e3916",
+      "meshes": 31,
+      "triangles": 9508,
+      "bytes": 366356,
+      "convertMs": 764.55,
+      "maxRSSKiB": 266432,
+      "validation": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "messages": []
+      },
+      "expectedMm": [
+        770,
+        320,
+        390
+      ],
+      "actualMm": [
+        769.99999,
+        319.999993,
+        389.999986
+      ],
+      "absErrorMm": [
+        0.00001,
+        0.000007,
+        0.000014
+      ]
+    },
+    {
+      "source": "NA-160.step",
+      "sha256": "96d21118236484ef0be0716568083054c03599df24531f9ada80778872319d1f",
+      "configSha256": "865025384c93d045445aad2e13214fa0cdf2a4b900671b47bfc8414d10d34315",
+      "occtImportJs": "0.0.23",
+      "file": "NA-160.glb",
+      "glbSha256": "16c8f7c3b2ca2d7c1c9602e0b0dff84ea21ad6916f4c061a1714fd0d41e58994",
+      "meshes": 31,
+      "triangles": 9860,
+      "bytes": 379020,
+      "convertMs": 766.96,
+      "maxRSSKiB": 266544,
+      "validation": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "messages": []
+      },
+      "expectedMm": [
+        967.6,
+        377.6,
+        460.2
+      ],
+      "actualMm": [
+        967.599997,
+        377.600014,
+        460.200012
+      ],
+      "absErrorMm": [
+        0.000003,
+        0.000014,
+        0.000012
+      ]
+    },
+    {
+      "source": "NA-250.step",
+      "sha256": "2c8f6c44c2ec944c3476ca3a6fd965c61f50f8e2fc97600b253cb4b0fb8560f4",
+      "configSha256": "865025384c93d045445aad2e13214fa0cdf2a4b900671b47bfc8414d10d34315",
+      "occtImportJs": "0.0.23",
+      "file": "NA-250.glb",
+      "glbSha256": "4b7f94a1e45fed55f3e4aaa78184754f6e6d4a464acff7855956163b6a13c41a",
+      "meshes": 31,
+      "triangles": 10224,
+      "bytes": 392096,
+      "convertMs": 804.85,
+      "maxRSSKiB": 266568,
+      "validation": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "messages": []
+      },
+      "expectedMm": [
+        1200.6,
+        441.6,
+        538.2
+      ],
+      "actualMm": [
+        1200.600003,
+        441.599995,
+        538.200021
+      ],
+      "absErrorMm": [
+        0.000003,
+        0.000005,
+        0.000021
+      ]
+    }
+  ],
+  "negative": {
+    "case": "truncated STEP",
+    "error": "STEP_INCOMPLETE: отсутствует начало или конец файла STEP",
+    "previousGlbUnchanged": true
+  }
+}

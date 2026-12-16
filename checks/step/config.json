@@ -1,0 +1,10 @@
+{
+  "toleranceMm": 0.5,
+  "coordinateMap": "STEP mm XYZ -> glTF m X,Z,-Y",
+  "occt": {
+    "linearUnit": "millimeter",
+    "linearDeflectionType": "absolute_value",
+    "linearDeflection": 0.15,
+    "angularDeflection": 0.3
+  }
+}
