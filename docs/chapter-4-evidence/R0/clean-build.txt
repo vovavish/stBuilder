@@ -1,0 +1,50 @@
+PostgreSQL ready on 127.0.0.1:55432 / st_builder_r0
+   ▲ Next.js 15.2.4
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+./src/components/user-blocks/CAD/DXF/dxf-001/dxf-001.tsx
+123:6  Warning: React Hook useEffect has missing dependencies: 'dimensions.height' and 'dimensions.width'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/14) ...
+   Generating static pages (3/14)
+   Generating static pages (6/14)
+   Generating static pages (10/14)
+ ✓ Generating static pages (14/14)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      575 B         110 kB
+├ ○ /_not-found                            990 B         102 kB
+├ ƒ /[...slug]                           3.73 kB         720 kB
+├ ○ /admin                                 442 B         847 kB
+├ ƒ /admin/layout/[id]                     749 B         847 kB
+├ ○ /admin/layout/create                   696 B         847 kB
+├ ƒ /admin/layout/edit/[id]                744 B         847 kB
+├ ƒ /api/auth/[...nextauth]                155 B         101 kB
+├ ƒ /api/auth/signin                       155 B         101 kB
+├ ƒ /api/auth/signup                       155 B         101 kB
+├ ƒ /api/user-layouts                      155 B         101 kB
+├ ○ /login                               1.36 kB         115 kB
+├ ○ /register                            1.53 kB         154 kB
+├ ○ /sites                               1.18 kB         156 kB
+├ ƒ /sites/[id]/pages/new                3.14 kB         843 kB
+├ ○ /sites/create-site                   1.61 kB         153 kB
+├ ƒ /sites/edit/[pageId]                 1.37 kB         842 kB
+├ ƒ /sites/settings/[id]                    2 kB         156 kB
+└ ○ /terms                                 185 B         101 kB
++ First Load JS shared by all             101 kB
+  ├ chunks/1684-18f59a26422f6aab.js      45.6 kB
+  ├ chunks/4bd1b696-ba2054f3ae527e0f.js  53.3 kB
+  └ other shared chunks (total)          2.18 kB
+
+
+ƒ Middleware                             59.5 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
