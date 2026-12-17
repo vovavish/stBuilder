@@ -236,9 +236,16 @@ class EngineeringController {
     @Param('site', ParseIntPipe) id: number,
     @Param('revision', ParseIntPipe) rev: number,
     @Param('action') action: string,
+    @Body() body?: { expectedPublicationId?: number | null },
   ) {
     await this.own(id, uid);
-    return this.revisions.decide(id, uid, rev, action);
+    const expected = body?.expectedPublicationId;
+    check(
+      expected == null || (Number.isSafeInteger(expected) && expected > 0),
+      'PUBLICATION',
+      'Неверный номер публикации.',
+    );
+    return this.revisions.decide(id, uid, rev, action, expected);
   }
   @Public()
   @Post('events/:source')

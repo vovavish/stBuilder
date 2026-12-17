@@ -248,8 +248,13 @@ export class DocDoku {
     const files = [];
     for (const role of ['step', 'drawing', 'passport', 'image'] as const) {
       const name = names[role];
-      const matches = it.attachedFiles.filter((f) => f.name === name);
-      if (role === 'image' && !matches.length) continue;
+      // DocDoku can expose an inherited file and a replacement with the same name.
+      // Only a path explicitly mapped by this iteration can disambiguate them.
+      const selected = fields[role + '_path'];
+      const matches = it.attachedFiles.filter(
+        (f) => f.name === name && (selected === undefined || f.fullName === selected),
+      );
+      if (role === 'image' && selected === undefined && !matches.length) continue;
       check(
         matches.length === 1 && /^[\w-]+\.(step|dxf|pdf|png)$/.test(name),
         'ROLE',

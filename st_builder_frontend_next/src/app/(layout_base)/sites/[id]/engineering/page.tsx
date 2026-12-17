@@ -51,7 +51,13 @@ type Revision = {
     rawUnit: string;
   }[];
 };
-type Product = { id: number; code: string; erp?: string; revisions: Revision[] };
+type Product = {
+  id: number;
+  code: string;
+  erp?: string;
+  publicationId: number | null;
+  revisions: Revision[];
+};
 type Run = {
   id: number;
   mode: string;
@@ -183,7 +189,10 @@ export default function Engineering() {
   function decision(r: Revision, verb: string) {
     void action(
       async () => {
-        await api.post(url + '/revisions/' + r.revisionId + '/' + verb);
+        if (!product || !product.revisions.includes(r)) throw new Error('Список редакций изменился.');
+        await api.post(url + '/revisions/' + r.revisionId + '/' + verb, {
+          expectedPublicationId: product.publicationId,
+        });
         view(undefined);
       },
       verb === 'reject' ? 'Кандидат отклонён.' : 'Редакция ' + r.version + ' опубликована на сайте.',

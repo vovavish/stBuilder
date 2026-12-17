@@ -5,3 +5,7 @@
 *.sh text eol=lf
 checks/step/config.json -text whitespace=cr-at-eol
 docs/chapter-4-evidence/implementation/** -text
+docs/chapter-4-evidence/R11/** -text whitespace=cr-at-eol
+checks/r11/*.py text eol=lf
+checks/r11/*.cjs text eol=lf
+checks/engineering/e2.py text eol=lf

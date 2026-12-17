@@ -200,14 +200,23 @@ export class Revisions {
       orderBy: { code: 'asc' },
       include: {
         revisions: { include: detail, orderBy: { id: 'desc' } },
+        publications: { where: { supersededAt: null }, select: { id: true, revisionId: true } },
         bindings: { include: { source: { select: { kind: true } } } },
       },
     });
     return products.map((p) => {
       const published = p.revisions.find((r) => r.state === 'PUBLISHED');
       const current = published && manifest(published);
+      const publication = p.publications[0];
+      check(
+        p.publications.length <= 1 && publication?.revisionId === published?.id,
+        'REFRESH',
+        'Во время чтения публикация изменилась.',
+        'Обновите список редакций.',
+      );
       return {
         id: p.id,
+        publicationId: publication?.id ?? null,
         code: p.code,
         erp: p.bindings.find((b) => b.source.kind === 'ERP')?.externalKey,
         revisions: p.revisions.map((r) => {
@@ -236,7 +245,13 @@ export class Revisions {
       };
     });
   }
-  async decide(siteId: number, approvedBy: number, id: number, action: string) {
+  async decide(
+    siteId: number,
+    approvedBy: number,
+    id: number,
+    action: string,
+    expectedPublicationId?: number | null,
+  ) {
     const r = await this.db.productRevision.findFirst({
       where: { id, product: { siteId } },
       include: detail,
@@ -260,6 +275,20 @@ export class Revisions {
     return this.db
       .$transaction(async (tx) => {
         await tx.$queryRaw`SELECT id FROM "Product" WHERE id=${productId} FOR UPDATE`;
+        // The UI supplies the exact history entry it compared, even when an
+        // earlier revision was restored. Legacy scripts omit this optional check.
+        if (expectedPublicationId !== undefined) {
+          const live = await tx.publication.findFirst({
+            where: { siteId, productId, supersededAt: null },
+            select: { id: true },
+          });
+          check(
+            (live?.id ?? null) === expectedPublicationId,
+            'STALE_PUBLICATION',
+            'Пока вы сравнивали редакции, публикация изменилась.',
+            'Обновите страницу и повторно сравните редакции.',
+          );
+        }
         const now = new Date();
         await tx.publication.updateMany({
           where: { siteId, productId, supersededAt: null },
@@ -274,7 +303,8 @@ export class Revisions {
           data: { siteId, productId, revisionId: id, approvedBy, manifest: json(card), createdAt: now },
         });
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        if (error instanceof Issue) throw error;
         throw new Issue(
           'WRITE',
           'Не удалось записать публикацию. Предыдущая редакция сохранена.',

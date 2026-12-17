@@ -9,7 +9,7 @@
 
 **[Демонстрация, реализация и проверка К1–К18](docs/chapter-4.md)** · [Запуск и повторение испытаний](docs/chapter-4-run.md)
 
-В рабочей ветке конструктор связан с DocDokuPLM и ERPNext. Каталог и отдельная карточка используют общую публикацию. Для проверки сохранённых результатов без внешних сервисов выполните `python.exe checks/verify.py`, `python.exe checks/engineering/verify.py` и `python.exe checks/engineering/test_e2.py`. Выбор основного способа обмена остаётся открытым до численного эксперимента.
+В рабочей ветке конструктор связан с DocDokuPLM и ERPNext. Каталог и отдельная карточка используют общую публикацию. Для проверки сохранённых результатов без внешних сервисов выполните `python.exe checks/verify.py`, `python.exe checks/engineering/verify.py` и `python.exe checks/engineering/test_e2.py`. [Численный эксперимент R11](docs/R11.md) и [отчёт по К16](docs/chapter-4-evidence/R11/report.html) содержат результаты трёх способов и условия их применения.
 
 ---
 

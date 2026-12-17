@@ -115,13 +115,15 @@ export function validate(r: Release, space: string) {
   const base = [space, 'parts', r.code, r.release, r.iteration].join('/') + '/';
   for (const role of ['step', 'drawing', 'passport', 'image'] as const) {
     const matches = r.files.filter((x) => x.role === role);
-    if (role === 'image' && matches.length === 0) continue;
+    const selected = r.fields[role + '_path'];
+    if (role === 'image' && selected === undefined && matches.length === 0) continue;
     check(matches.length === 1, 'ROLE', 'Отсутствует файл или повторена роль ' + role);
     const f = matches[0];
     check(
       f.name === allowed[role] &&
         /^[\w-]+\.(step|dxf|pdf|png)$/.test(f.name) &&
         (role !== 'passport' || f.name.endsWith('.pdf')) &&
+        (selected === undefined || selected === f.origin) &&
         [base + f.name, base + 'attachedfiles/' + f.name].includes(f.origin),
       'ORIGIN',
       'Неверное имя или путь вложения ' + role,

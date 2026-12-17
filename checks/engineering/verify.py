@@ -165,7 +165,14 @@ def verify():
             assert all(abs(d-ref['values'][k][0])<0.1 for k,d in zip(['Длина','Ширина','Высота'],r['dimensions'],strict=True))
         print('E6', code, 'median ms (process / conversion / stored read+SHA):',
               [median(r[k] for r in group) for k in ['totalMs','conversionMs','readAndHashMs']])
-    print('K16 / E2: no recorded time series. No ranking inferred.')
+    from e2 import analyse
+    recorded = repo / 'docs/chapter-4-evidence/R11'
+    plan = json.loads((recorded / 'E2-plan.json').read_text(encoding='utf8'))
+    log = [json.loads(s) for s in (recorded / 'E2-observations.ndjson').read_text(encoding='utf8').splitlines()]
+    report = analyse(plan, log)
+    assert len(log) == 600 and report == json.loads((recorded / 'K16.json').read_text(encoding='utf8'))
+    for way, metric in report['methods'].items():
+        print('K16 / E2', way, metric['completed'], '/ 200, p95 ms', round(metric['p95Ms'], 3), 'P1', metric['meetsP1'])
 
 
 if __name__=='__main__':
