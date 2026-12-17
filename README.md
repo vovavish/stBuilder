@@ -5,6 +5,8 @@
 
 ## Магистерская ВКР · декабрь 2026
 
+[Как устроен инженерный каталог и что показал эксперимент](docs/engineering/README.md) · [17 редактируемых схем для diagrams.net](docs/engineering/schemes.drawio)
+
 [Базовый запуск и браузерные тесты](docs/R0.md) · [DocDokuPLM и две редакции](docs/R1.md) · [Проверка STEP → GLB](docs/R2.md)
 
 **[Демонстрация, реализация и проверка К1–К18](docs/chapter-4.md)** · [Запуск и повторение испытаний](docs/chapter-4-run.md)
